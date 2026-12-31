@@ -88,7 +88,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () {
             authVm.clearError();
-            context.go('/welcome');
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/welcome');
+            }
           },
         ),
       ),

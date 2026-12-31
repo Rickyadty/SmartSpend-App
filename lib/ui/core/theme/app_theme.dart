@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../routing/page_transitions.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -97,6 +98,16 @@ class AppTheme {
       canvasColor: AppColors.bg,
       dividerColor: AppColors.divider,
       textTheme: baseTextTheme,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: SmartSpendPageTransitionsBuilder(),
+          TargetPlatform.iOS: SmartSpendPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: SmartSpendPageTransitionsBuilder(),
+          TargetPlatform.linux: SmartSpendPageTransitionsBuilder(),
+          TargetPlatform.macOS: SmartSpendPageTransitionsBuilder(),
+          TargetPlatform.windows: SmartSpendPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.bg,
         foregroundColor: AppColors.text,

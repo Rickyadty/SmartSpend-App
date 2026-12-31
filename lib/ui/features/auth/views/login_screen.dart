@@ -61,7 +61,11 @@ class _LoginScreenState extends State<LoginScreen> {
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () {
             authVm.clearError();
-            context.go('/welcome');
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go('/welcome');
+            }
           },
         ),
       ),
@@ -82,15 +86,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
-                            const Text(
-                              'Masuk ke Akun',
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.text,
+                            const Expanded(
+                              child: Text(
+                                'Masuk ke Akun',
+                                style: TextStyle(
+                                  fontFamily: AppTheme.fontFamily,
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.text,
+                                ),
                               ),
                             ),
+                            const SizedBox(width: 8),
                             StatusBadge(
                               label: authVm.isCloudMode ? 'Cloud' : 'Lokal',
                               variant: authVm.isCloudMode

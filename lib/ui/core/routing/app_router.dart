@@ -14,6 +14,7 @@ import '../../features/transactions/views/transactions_screen.dart';
 import '../../features/welcome/welcome_screen.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_shell.dart';
+import 'page_transitions.dart';
 
 GoRouter createAppRouter(AuthViewModel authVm) {
   return GoRouter(
@@ -48,24 +49,55 @@ GoRouter createAppRouter(AuthViewModel authVm) {
     routes: <RouteBase>[
       GoRoute(
         path: '/welcome',
-        builder: (context, state) => const WelcomeScreen(),
+        pageBuilder: (context, state) => buildFadeScalePage(
+          key: state.pageKey,
+          name: 'welcome',
+          child: const WelcomeScreen(),
+        ),
       ),
-      GoRoute(path: '/masuk', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/masuk',
+        pageBuilder: (context, state) => buildSlideFadePage(
+          key: state.pageKey,
+          name: 'masuk',
+          child: const LoginScreen(),
+        ),
+      ),
       GoRoute(
         path: '/daftar',
-        builder: (context, state) => const RegisterScreen(),
+        pageBuilder: (context, state) => buildSlideFadePage(
+          key: state.pageKey,
+          name: 'daftar',
+          child: const RegisterScreen(),
+        ),
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        pageBuilder: (context, state) => buildFadeScalePage(
+          key: state.pageKey,
+          name: 'onboarding',
+          child: const OnboardingScreen(),
+        ),
       ),
       GoRoute(
         path: '/settings',
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: (context, state) => buildSlideFadePage(
+          key: state.pageKey,
+          name: 'settings',
+          child: const SettingsScreen(),
+        ),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return AppShell(navigationShell: navigationShell);
+      StatefulShellRoute(
+        pageBuilder: (context, state, navigationShell) => buildFadeScalePage(
+          key: state.pageKey,
+          name: 'shell',
+          child: AppShell(navigationShell: navigationShell),
+        ),
+        navigatorContainerBuilder: (context, navigationShell, children) {
+          return AnimatedBranchContainer(
+            currentIndex: navigationShell.currentIndex,
+            children: children,
+          );
         },
         branches: <StatefulShellBranch>[
           StatefulShellBranch(
@@ -115,9 +147,13 @@ GoRouter createAppRouter(AuthViewModel authVm) {
         ],
       ),
     ],
-    errorBuilder: (context, state) => Scaffold(
-      backgroundColor: AppColors.bg,
-      body: Center(child: Text('Halaman tidak ditemukan: ${state.uri}')),
+    errorPageBuilder: (context, state) => buildFadeScalePage(
+      key: state.pageKey,
+      name: 'error',
+      child: Scaffold(
+        backgroundColor: AppColors.bg,
+        body: Center(child: Text('Halaman tidak ditemukan: ${state.uri}')),
+      ),
     ),
   );
 }
